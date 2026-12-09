@@ -2,3 +2,7 @@
 .askbox input{flex:1;padding:9px 10px;border:1px solid #a2a9b1;font-size:14px;min-width:0}
 .askbox button{padding:9px 16px;background:#36c;color:#fff;border:1px solid #36c;cursor:pointer;font-size:14px}
 .wikitable{border-collapse:collapse;width:100%;margin:10px 0}.wikitable th,.wikitable td{border:1px solid #a2a9b1;padding:6px 10px;text-align:left}.wikitable th{background:#eaecf0}.kapili-chip{display:inline-block;border:1px solid #a2a9b1;background:#f8f9fa;border-radius:16px;padding:6px 12px;margin:0 6px 8px 0;cursor:pointer;font-size:13px}.kapili-chip:hover{background:#eaecf0}table:not([class]){border-collapse:collapse;width:100%;margin:10px 0}table:not([class]) th,table:not([class]) td{border:1px solid #a2a9b1;padding:6px 10px;text-align:left}table:not([class]) th{background:#eaecf0}
+.article h2.sect{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.article h2.sect .sect-toggle{flex:0 0 auto;display:flex}
+.article h2.sect .sect-toggle svg{width:20px;height:20px;fill:#54595f;transition:transform .2s ease}
+.article h2.sect:not(.collapsed) .sect-toggle svg{transform:rotate(180deg)}
