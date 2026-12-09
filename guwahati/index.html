@@ -14,8 +14,21 @@
 </head>
 <body>
 <div class="page">
+<aside class="sidebar" id="sidebar"><button id="sideclose" onclick="closeMenu()">✕</button>
+<a href="/" style="text-decoration:none;color:#202122;display:block"><div class="wordmark"><div class="w">Assam<b>pedia</b></div><div class="tag">The Free Assam<br>Encyclopedia</div></div></a>
+<div class="sidebox"><h3>Navigation</h3><a href="/">Main page</a><a href="/#kapili">Kapili AI</a><a href="#" onclick="randomArticle();return false">Random article</a><a href="/#recent">Recently added</a><a href="#" onclick="renderStats();return false">Statistics</a><a href="/assammap/">Map of Assam</a><a href="/about/">About Assampedia</a></div>
+<div class="sidebox"><h3>Articles</h3><div id="nav"><a href="/assam/">Assam</a><a href="/guwahati/">Guwahati</a><a href="/bihu/">Bihu</a><a href="/kaziranga/">Kaziranga National Park</a><a href="/tea/">Assam tea</a><a href="/brahmaputra/">Brahmaputra River</a><a href="/majuli/">Majuli</a><a href="/kamakhya/">Kamakhya Temple</a><a href="/ahom/">Ahom kingdom</a><a href="/assamese/">Assamese language</a><p style="font-size:12px;color:#54595f">Use search to find all 890 articles.</p></div></div>
+<div class="sidebox"><h3>Categories</h3><a href="/#category-Districts">Districts</a><a href="/#category-Cities">Cities</a><a href="/#category-Nature%20and%20wildlife">Nature and wildlife</a><a href="/#category-Culture%20and%20festivals">Culture and festivals</a><a href="/#category-History%20and%20people">History and people</a><a href="/#category-Assamese%20cuisine">Assamese cuisine</a><a href="/#category-Assam">Assam</a></div>
+<div class="sidebox"><h3>Tools</h3><a onclick="window.print()">Printable version</a><a href="#" onclick="whatLinksHere();return false">What links here</a></div>
+<div class="sidebox"><h3>About</h3><p style="color:#54595f">Unofficial, Wikipedia-style encyclopedia about Assam. Not affiliated with Wikipedia or Wikimedia.</p></div>
+</aside><div id="menuoverlay" onclick="closeMenu()"></div>
 <div class="contentcol">
-<div class="topbar"><a href="/" style="text-decoration:none;color:#202122"><span class="topword">Assam<b>pedia</b></span></a><span style="color:#54595f;font-size:12px">The Free Assam Encyclopedia</span></div>
+<div class="topbar"><div class="topword"><a href="/" style="text-decoration:none;color:#202122">Assam<b>pedia</b></a></div><button id="hamb" onclick="toggleMenu()">☰</button>
+<div class="tabs"><span id="tab-article" class="on">Article</span><span onclick="location.href='/#kapili'">Kapili AI</span></div>
+<div class="search"><input id="q" placeholder="Search Assampedia" onfocus="openSearch()" readonly><button onclick="openSearch()">Search</button></div>
+</div>
+<div id="searchresults" style="display:none;max-width:720px;margin:8px auto 0;padding:0 16px"></div>
+<div id="searchoverlay"><div class="so-head"><button onclick="closeSearch()">←</button><input id="q2" placeholder="Search Assampedia" oninput="overlayFilter()" onkeydown="if(event.key==='Enter'){document.getElementById('q').value=document.getElementById('q2').value;closeSearch();}"><button onclick="document.getElementById('q2').value='';overlayFilter()">✕</button></div><div id="overlayresults"></div></div>
 <div class="article">
 <h1>Guwahati</h1>
 <div class="sub">From Assampedia, the free Assam encyclopedia</div>
@@ -34,6 +47,96 @@
 </div>
 <script>
 (function(){document.querySelectorAll('.article h2').forEach(function(h){if(h.classList.contains('relhead')||h.textContent==='References')return;h.classList.add('sect');if(!h.querySelector('.sect-toggle')){var t=document.createElement('span');t.className='sect-toggle';t.innerHTML='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m16.7 8-6 6H9.3l-6-6 1.4-1.4 5.3 5.3 5.3-5.3z"/></svg>';h.appendChild(t);}h.addEventListener('click',function(){var c=h.classList.toggle('collapsed');var s=h.nextElementSibling;while(s&&s.tagName!=='H2'){s.style.display=c?'none':'';s=s.nextElementSibling;}});});})();
+</script>
+
+<script>
+var ASSAM_INLINKS = [["assam", "Assam"], ["brahmaputra", "Brahmaputra River"], ["kamakhya", "Kamakhya Temple"], ["dispur", "Dispur"], ["hojai", "Hojai"], ["pobitora", "Pobitora Wildlife Sanctuary"], ["ambubachi", "Ambubachi Mela"], ["lachit", "Lachit Borphukan"], ["assamsilk", "Assam silk"], ["assammap", "Map of Assam"], ["kamrup", "Kamrup district"], ["kamrupmetro", "Kamrup Metropolitan district"], ["bajali", "Bajali district"], ["amingaon", "Amingaon"], ["pathsala", "Pathsala"], ["bhuragaon", "Bhuragaon"], ["guwahatirailwaystation", "Guwahati Railway Station"], ["guwahatiairport", "Lokpriya Gopinath Bordoloi International Airport"], ["isbtguwahati", "Rupnath Brahma Inter-State Bus Terminal"], ["guwahatiropeway", "Guwahati Ropeway"], ["saraighatbridge", "Saraighat Bridge"], ["nationalhighwaysassam", "National Highways in Assam"], ["beltola", "Beltola"], ["chandmari", "Chandmari"], ["paltanbazaar", "Paltan Bazaar"], ["fancybazaar", "Fancy Bazaar"], ["panbazaar", "Pan Bazaar"], ["jalukbari", "Jalukbari"], ["assemblyconstituenciesassam", "Assembly Constituencies of Assam"], ["loksabhaconstituenciesassam", "Lok Sabha Constituencies of Assam"], ["guwahatiparliamentaryconstituency", "Guwahati Parliamentary constituency"], ["morigaondistrict", "Morigaon district"], ["adabari", "Adabari"], ["athgaon", "Athgaon"], ["bamunimaidam", "Bamunimaidam"], ["bhangagarh", "Bhangagarh"], ["bhetapara", "Bhetapara"], ["birubari", "Birubari"], ["chandrapur", "Chandrapur"], ["dhirenpara", "Dhirenpara"], ["fatashil", "Fatashil"], ["geetanagar", "Geetanagar"], ["gorchuk", "Gorchuk"], ["gotanagar", "Gotanagar"], ["hatigaon", "Hatigaon"], ["hengrabari", "Hengrabari"], ["jayanagar", "Jayanagar"], ["kahilipara", "Kahilipara"], ["kalapahar", "Kalapahar"], ["kumarpara", "Kumarpara"], ["lachitnagar", "Lachit Nagar"], ["lalganesh", "Lalganesh"], ["latasil", "Latasil"], ["lokhra", "Lokhra"], ["machkhowa", "Machkhowa"], ["narengi", "Narengi"], ["noonmati", "Noonmati"], ["pandu", "Pandu"], ["panjabari", "Panjabari"], ["rukminigaon", "Rukminigaon"], ["silpukhuri", "Silpukhuri"], ["sonapur", "Sonapur"], ["wireless", "Wireless"], ["banikantakakati", "Banikanta Kakati"], ["navakantabarua", "Navakanta Barua"], ["homenborgohain", "Homen Borgohain"], ["keshabmahanta", "Keshab Mahanta"], ["bhabendranathsaikia", "Bhabendra Nath Saikia"], ["indiragoswami", "Indira Goswami"], ["nilmaniphookan", "Nilmani Phookan"], ["atulchandrahazarika", "Atul Chandra Hazarika"], ["birinchikumarbarua", "Birinchi Kumar Barua"], ["gopinathbordoloi", "Gopinath Bordoloi"], ["bishnurammedhi", "Bishnu Ram Medhi"], ["saratchandrasinha", "Sarat Chandra Sinha"], ["hiteswarsaikia", "Hiteswar Saikia"], ["sarbanandasonowal", "Sarbananda Sonowal"], ["dispurassemblyconstituency", "Dispur Assembly constituency"], ["jalukbariassemblyconstituency", "Jalukbari Assembly constituency"], ["palasbariassemblyconstituency", "Palasbari Assembly constituency"], ["bokochaygaonassemblyconstituency", "Boko-Chaygaon Assembly constituency"], ["dudhnaiassemblyconstituency", "Dudhnai Assembly constituency"], ["goalparawestassemblyconstituency", "Goalpara West Assembly constituency"], ["chamariaassemblyconstituency", "Chamaria Assembly constituency"], ["dimoriaassemblyconstituency", "Dimoria Assembly constituency"], ["newguwahatiassemblyconstituency", "New Guwahati Assembly constituency"], ["guwahaticentralassemblyconstituency", "Guwahati Central Assembly constituency"], ["hirenbhattacharyya", "Hiren Bhattacharyya"], ["nirmalprabhabordoloi", "Nirmal Prabha Bordoloi"], ["saurabhkumarchaliha", "Saurabh Kumar Chaliha"], ["chandramohanpatowary", "Chandra Mohan Patowary"], ["battleofsaraighat", "Battle of Saraighat"], ["kamarupakingdom", "Kamarupa Kingdom"], ["ritachowdhury", "Rita Chowdhury"], ["dhrubajyotibora", "Dhrubajyoti Bora"], ["burmeseinvasionofassam", "Burmese Invasion of Assam"], ["rudrasingha", "Rudra Singha"], ["pratapsingha", "Pratap Singha"], ["naranarayan", "Nara Narayan"], ["treatyofghilajharighat", "Treaty of Ghilajharighat"], ["battleofitakhuli", "Battle of Itakhuli"], ["assamlegislativeassemblyelection2026", "2026 Assam Legislative Assembly election"], ["mayang", "Mayang (Mayong)"], ["panimur", "Panimur Waterfall"], ["hajo", "Hajo"], ["sualkuchi", "Sualkuchi"], ["ahomkings", "Ahom kings"], ["narakasura", "Narakasura"], ["mahirangadanava", "Mahiranga Danava"], ["kamarupakings", "Kamarupa kings"], ["lakshminandanbora", "Lakshmi Nandan Bora"], ["ajantaneog", "Ajanta Neog"], ["ashoksinghal", "Ashok Singhal"], ["bijulikalitamedhi", "Bijuli Kalita Medhi"], ["mobiletheatreofassam", "Mobile Theatre of Assam"], ["deeporbeel", "Deepor Beel"], ["umanandaisland", "Umananda Island"], ["bhubaneswarkalita", "Bhubaneswar Kalita"], ["siddharthabhattacharya", "Siddhartha Bhattacharya"], ["ramendranarayankalita", "Ramendra Narayan Kalita"], ["deodhanidance", "Deodhani dance"], ["paladynastykamarupa", "Pala dynasty (Kamarupa)"], ["battleofalaboi", "Battle of Alaboi"], ["treatyofasurarali", "Treaty of Asurar Ali"], ["ahommughalwars", "Ahom-Mughal wars"], ["northlakhimpur", "North Lakhimpur"], ["assamlegislativeassembly", "Assam Legislative Assembly"], ["pragjyotisha", "Pragjyotisha"], ["jhumurdance", "Jhumur dance"], ["bhortalnritya", "Bhortal Nritya"], ["chandubilake", "Chandubi Lake"], ["madankamdev", "Madan Kamdev"], ["suryapahar", "Surya Pahar"], ["assamstatezoo", "Assam State Zoo"], ["pratimabaruapandey", "Pratima Barua Pandey"], ["himadas", "Hima Das"], ["lovlinaborgohain", "Lovlina Borgohain"], ["abhayapuri", "Abhayapuri"], ["assamesecinema", "Assamese cinema"], ["jyotichitraban", "Jyoti Chitraban"], ["auniatisatra", "Auniati Satra"], ["gauhatiuniversity", "Gauhati University"], ["tezpuruniversity", "Tezpur University"], ["cottonuniversity", "Cotton University"], ["iitguwahati", "IIT Guwahati"], ["diphu", "Diphu"], ["srimantasankardevkalakshetra", "Srimanta Sankardev Kalakshetra"], ["assamstatemuseum", "Assam State Museum"], ["jatingoswami", "Jatin Goswami"], ["gauhatimedicalcollege", "Gauhati Medical College"], ["assamengineeringcollege", "Assam Engineering College"], ["rangia", "Rangia"], ["lumding", "Lumding"], ["gohpur", "Gohpur"], ["amchangwildlifesanctuary", "Amchang Wildlife Sanctuary"], ["hembarua", "Hem Barua"], ["akhilgogoi", "Akhil Gogoi"], ["sarthebari", "Sarthebari"], ["assamdowntownuniversity", "Assam down town University"], ["royalglobaluniversity", "Royal Global University"], ["assamscienceandtechnologyuniversity", "Assam Science and Technology University"], ["krishnakantahandiquistateopenuniversity", "Krishna Kanta Handiqui State Open University"], ["shivathapa", "Shiva Thapa"], ["jamunaboro", "Jamuna Boro"], ["ankushitaboro", "Ankushita Boro"], ["riyanparag", "Riyan Parag"], ["hayagrivamadhavatemple", "Hayagriva Madhava Temple"], ["listofuniversitiesinassam", "List of universities in Assam"], ["mahapurushasrimantasankaradevaviswavidyalaya", "Mahapurusha Srimanta Sankaradeva Viswavidyalaya"], ["srimantasankardevuniversityofhealthsciences", "Srimanta Sankardev University of Health Sciences"], ["nationallawuniversityassam", "National Law University and Judicial Academy, Assam"], ["birendrakumarbhattacharya", "Birendra Kumar Bhattacharya"], ["lanka", "Lanka"], ["bokakhat", "Bokakhat"], ["assamdonboscouniversity", "Assam Don Bosco University"], ["chandrakumaragarwala", "Chandra Kumar Agarwala"], ["mahimbora", "Mahim Bora"], ["mangaldai", "Mangaldai"], ["barnadiriver", "Barnadi River"], ["haflonglake", "Haflong Lake"], ["zubairanammazumder", "Zubair Anam Mazumder"], ["fakhruddinaliahmed", "Fakhruddin Ali Ahmed"], ["chakradhwajsingha", "Chakradhwaj Singha"], ["tarunramphukan", "Tarun Ram Phukan"], ["kolongriver", "Kolong River"], ["digaruriver", "Digaru River"], ["queenoja", "Queen Oja"], ["udayadityasingha", "Udayaditya Singha"], ["jayadhwajsingha", "Jayadhwaj Singha"], ["gourinathsingha", "Gourinath Singha"], ["kamaleswarsingha", "Kamaleswar Singha"], ["chandrakantasingha", "Chandrakanta Singha"], ["borphukan", "Borphukan"], ["badanchandraborphukan", "Badanchandra Borphukan"], ["purnanandaburhagohain", "Purnananda Burhagohain"], ["laluksolaborphukan", "Laluksola Borphukan"], ["jorhatmedicalcollege", "Jorhat Medical College"], ["silcharmedicalcollege", "Silchar Medical College"], ["tezpurmedicalcollege", "Tezpur Medical College"], ["jahnavibarua", "Jahnavi Barua"], ["mitraphukan", "Mitra Phukan"], ["sujinphaa", "Sujinphaa"], ["sudoiphaa", "Sudoiphaa"], ["kokrajharmedicalcollege", "Kokrajhar Medical College"], ["nagaonmedicalcollege", "Nagaon Medical College"], ["dhubrimedicalcollege", "Dhubri Medical College"], ["tinsukiamedicalcollege", "Tinsukia Medical College"], ["nalbarimedicalcollege", "Nalbari Medical College"], ["lakhimpurmedicalcollege", "Lakhimpur Medical College"], ["bharaluriver", "Bharalu River"], ["dimbeswarneog", "Dimbeswar Neog"], ["raghunathchoudhary", "Raghunath Choudhary"], ["suryakumarbhuyan", "Surya Kumar Bhuyan"], ["diphumedicalcollege", "Diphu Medical College"], ["bineswarbrahmaengineeringcollege", "Bineswar Brahma Engineering College"], ["pramathasingha", "Pramatha Singha"], ["rajeswarsingha", "Rajeswar Singha"], ["jayantatalukdar", "Jayanta Talukdar"], ["dipankarbhattacharjee", "Dipankar Bhattacharjee"], ["medinichoudhury", "Medini Choudhury"], ["kanaksendeka", "Kanak Sen Deka"], ["bhogeswarbaruah", "Bhogeswar Baruah"], ["barpetaroad", "Barpeta Road"], ["howly", "Howly"], ["patharkandi", "Patharkandi"], ["badarpur", "Badarpur"], ["lalitmohansuklabaidya", "Lalit Mohan Suklabaidya"], ["raneenarah", "Ranee Narah"], ["dhekiajuli", "Dhekiajuli"], ["mariani", "Mariani"], ["amguri", "Amguri"], ["jagiroad", "Jagiroad"], ["raha", "Raha"], ["dhing", "Dhing"], ["sarupathar", "Sarupathar"], ["teok", "Teok"], ["doomdooma", "Doomdooma"], ["palasbari", "Palasbari"], ["boko", "Boko"], ["jonai", "Jonai"], ["naoboicha", "Naoboicha"], ["khumtai", "Khumtai"], ["rupohihat", "Rupohihat"], ["kaliabor", "Kaliabor"], ["baihatachariali", "Baihata Chariali"], ["rangapara", "Rangapara"], ["tihu", "Tihu"], ["kampur", "Kampur"], ["fakhruddinaliahmedmedicalcollege", "Fakhruddin Ali Ahmed Medical College"], ["khagenmahanta", "Khagen Mahanta"], ["archanamahanta", "Archana Mahanta"], ["dipalibarthakur", "Dipali Barthakur"], ["bijuphukan", "Biju Phukan"], ["sudakshinasharma", "Sudakshina Sarma"], ["adilhussain", "Adil Hussain"], ["teaindustryofassam", "Tea industry of Assam"], ["brahmaputravalley", "Brahmaputra Valley"], ["naharkatia", "Naharkatia"], ["namrup", "Namrup"], ["northeastfrontierrailway", "Northeast Frontier Railway"]];
+var ASSAM_INDEX = null;
+function assamFetchIndex(){
+  if(ASSAM_INDEX) return Promise.resolve(ASSAM_INDEX);
+  return fetch("/search-index.json").then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){ ASSAM_INDEX=d; return d; }).catch(function(){ return null; });
+}
+function assamMatches(q){
+  q=(q||"").trim().toLowerCase();
+  if(!ASSAM_INDEX) return null;
+  var list=ASSAM_INDEX.articles;
+  if(!q) return list.slice(0,10);
+  return list.filter(function(a){ return a[1].toLowerCase().indexOf(q)>=0; });
+}
+function escHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function assamNavHTML(list,q){
+  if(!list) return "";
+  var h=list.map(function(a){ return '<a href="/'+a[0]+'/">'+a[1]+"</a>"; }).join("");
+  if(!q) h+='<p style="font-size:12px;color:#54595f">Use search to find all '+ASSAM_INDEX.articles.length+' articles.</p>';
+  return h || '<p style="font-size:14px">No article found.</p>';
+}
+function filterList(){
+  var q=document.getElementById("q").value.trim();
+  var nav=document.getElementById("nav");
+  var box=document.getElementById("searchresults");
+  var list=assamMatches(q);
+  if(list===null){ nav.innerHTML='<p style="font-size:12px;color:#54595f">Search index loading…</p>'; return; }
+  nav.innerHTML=assamNavHTML(list,q);
+  if(!q){ box.style.display="none"; box.innerHTML=""; }
+  else{
+    box.style.display="block";
+    box.innerHTML='<div style="background:#fff;border:1px solid #a2a9b1;padding:12px 16px"><b>'+list.length+' result'+(list.length===1?'':'s')+' for "'+escHtml(q)+'"</b>'+(list.length?'<ul>'+list.map(function(a){ return '<li><a href="/'+a[0]+'/">'+a[1]+"</a></li>"; }).join("")+'</ul>':'<p>No article found.</p>')+'</div>';
+  }
+}
+function toggleMenu(){ document.getElementById("sidebar").classList.toggle("open"); document.getElementById("menuoverlay").classList.toggle("show"); }
+function closeMenu(){ document.getElementById("sidebar").classList.remove("open"); document.getElementById("menuoverlay").classList.remove("show"); }
+function openSearch(){
+  var o=document.getElementById("searchoverlay");
+  document.getElementById("q2").value=document.getElementById("q").value;
+  o.classList.add("open"); overlayFilter();
+  setTimeout(function(){ document.getElementById("q2").focus(); }, 50);
+}
+function closeSearch(){
+  document.getElementById("q").value=document.getElementById("q2").value;
+  document.getElementById("searchoverlay").classList.remove("open");
+  filterList();
+}
+function overlayFilter(){
+  var q=document.getElementById("q2").value.trim().toLowerCase();
+  var box=document.getElementById("overlayresults");
+  if(!q){ box.innerHTML='<p style="color:#54595f">Type to search all articles, for example "tea", "Kaziranga" or "Majuli".</p>'; return; }
+  var list=assamMatches(q);
+  if(list===null){ box.innerHTML='<p style="color:#54595f">Loading search…</p>'; assamFetchIndex().then(function(){ overlayFilter(); }); return; }
+  box.innerHTML=list.length?list.map(function(a){ return '<a href="/'+a[0]+'/">'+a[1]+"</a>"; }).join(""):"<p>No article found.</p>";
+}
+function randomArticle(){
+  assamFetchIndex().then(function(){
+    if(!ASSAM_INDEX) return;
+    var list=ASSAM_INDEX.articles;
+    var a=list[Math.floor(Math.random()*list.length)];
+    location.href="/"+a[0]+"/";
+  });
+}
+function whatLinksHere(){
+  var title=document.querySelector(".article h1").textContent;
+  var art=document.querySelector(".article");
+  var h='<h1>Pages that link to "'+escHtml(title)+'"</h1><div class="sub">From Assampedia, the free Assam encyclopedia</div>';
+  h+=ASSAM_INLINKS.length?"<p>"+ASSAM_INLINKS.length+" article"+(ASSAM_INLINKS.length===1?"":"s")+" mention "+escHtml(title)+'.</p><ul>'+ASSAM_INLINKS.map(function(a){ return '<li><a href="/'+a[0]+'/">'+a[1]+"</a></li>"; }).join("")+"</ul>":"<p>No other Assampedia article mentions "+escHtml(title)+" yet.</p>";
+  h+='<p><a href="#" onclick="location.reload();return false">&larr; Back to the article</a></p>';
+  art.innerHTML=h;
+  closeMenu(); window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderStats(){
+  if(!ASSAM_INDEX){ assamFetchIndex().then(function(){ renderStats(); }); return; }
+  var s=ASSAM_INDEX.stats;
+  var rows=s.cats.map(function(c){ return '<tr><td><a href="/#category-'+encodeURIComponent(c[0])+'">'+c[0]+'</a></td><td>'+c[1]+'</td></tr>'; }).join("");
+  var hi='<h2>Highlights</h2><ul>'
+    +'<li>Longest article: <a href="/'+s.longest[0]+'/">'+s.longest[1]+'</a> ('+s.longest[2].toLocaleString('en-IN')+' words)</li>'
+    +'<li>Shortest article: <a href="/'+s.shortest[0]+'/">'+s.shortest[1]+'</a> ('+s.shortest[2].toLocaleString('en-IN')+' words)</li>'
+    +'<li>Average article length: '+s.avg.toLocaleString('en-IN')+' words</li>'
+    +'<li>Total words: '+s.totalWords.toLocaleString('en-IN')+'</li>'
+    +'<li>Largest category: <a href="/#category-'+encodeURIComponent(s.cats[0][0])+'">'+s.cats[0][0]+'</a> ('+s.cats[0][1]+' articles)</li>'
+    +'<li>Newest article: <a href="/'+s.newest[0]+'/">'+s.newest[1]+'</a></li>'
+    +'<li>Oldest article: <a href="/'+s.oldest[0]+'/">'+s.oldest[1]+'</a></li></ul>';
+  document.querySelector('.article').innerHTML='<h1>Statistics</h1><div class="sub">From Assampedia, the free Assam encyclopedia</div><p>Assampedia currently has <b>'+s.total+' articles</b> in <b>'+s.cats.length+' categories</b>.</p>'+hi+'<h2>Articles by category</h2><table><tr><th>Category</th><th>Articles</th></tr>'+rows+'</table><p>Last updated '+s.updated+'.</p><p><a href="#" onclick="location.reload();return false">&larr; Back to the article</a></p>';
+  closeMenu(); window.scrollTo({top:0,behavior:"smooth"});
+}
+assamFetchIndex();
 </script>
 </body>
 </html>
