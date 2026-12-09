@@ -17,10 +17,7 @@
 <aside class="sidebar" id="sidebar"><button id="sideclose" onclick="closeMenu()">✕</button>
 <a href="/" style="text-decoration:none;color:#202122;display:block"><div class="wordmark"><div class="w">Assam<b>pedia</b></div><div class="tag">The Free Assam<br>Encyclopedia</div></div></a>
 <div class="sidebox"><h3>Navigation</h3><a href="/">Main page</a><a href="/#kapili">Kapili AI</a><a href="#" onclick="randomArticle();return false">Random article</a><a href="/#recent">Recently added</a><a href="#" onclick="renderStats();return false">Statistics</a><a href="/assammap/">Map of Assam</a><a href="/about/">About Assampedia</a></div>
-<div class="sidebox"><h3>Articles</h3><div id="nav"><a href="/assam/">Assam</a><a href="/guwahati/">Guwahati</a><a href="/bihu/">Bihu</a><a href="/kaziranga/">Kaziranga National Park</a><a href="/tea/">Assam tea</a><a href="/brahmaputra/">Brahmaputra River</a><a href="/majuli/">Majuli</a><a href="/kamakhya/">Kamakhya Temple</a><a href="/ahom/">Ahom kingdom</a><a href="/assamese/">Assamese language</a><p style="font-size:12px;color:#54595f">Use search to find all 890 articles.</p></div></div>
 <div class="sidebox"><h3>Categories</h3><a href="/#category-Districts">Districts</a><a href="/#category-Cities">Cities</a><a href="/#category-Nature%20and%20wildlife">Nature and wildlife</a><a href="/#category-Culture%20and%20festivals">Culture and festivals</a><a href="/#category-History%20and%20people">History and people</a><a href="/#category-Assamese%20cuisine">Assamese cuisine</a><a href="/#category-Assam">Assam</a></div>
-<div class="sidebox"><h3>Tools</h3><a onclick="window.print()">Printable version</a><a href="#" onclick="whatLinksHere();return false">What links here</a></div>
-<div class="sidebox"><h3>About</h3><p style="color:#54595f">Unofficial, Wikipedia-style encyclopedia about Assam. Not affiliated with Wikipedia or Wikimedia.</p></div>
 </aside><div id="menuoverlay" onclick="closeMenu()"></div>
 <div class="contentcol">
 <div class="topbar"><div class="topword"><a href="/" style="text-decoration:none;color:#202122">Assam<b>pedia</b></a></div><button id="hamb" onclick="toggleMenu()">☰</button>
@@ -64,19 +61,11 @@ function assamMatches(q){
   return list.filter(function(a){ return a[1].toLowerCase().indexOf(q)>=0; });
 }
 function escHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-function assamNavHTML(list,q){
-  if(!list) return "";
-  var h=list.map(function(a){ return '<a href="/'+a[0]+'/">'+a[1]+"</a>"; }).join("");
-  if(!q) h+='<p style="font-size:12px;color:#54595f">Use search to find all '+ASSAM_INDEX.articles.length+' articles.</p>';
-  return h || '<p style="font-size:14px">No article found.</p>';
-}
 function filterList(){
   var q=document.getElementById("q").value.trim();
-  var nav=document.getElementById("nav");
   var box=document.getElementById("searchresults");
   var list=assamMatches(q);
-  if(list===null){ nav.innerHTML='<p style="font-size:12px;color:#54595f">Search index loading…</p>'; return; }
-  nav.innerHTML=assamNavHTML(list,q);
+  if(list===null){ box.style.display="block"; box.innerHTML='<p style="font-size:12px;color:#54595f">Search index loading…</p>'; return; }
   if(!q){ box.style.display="none"; box.innerHTML=""; }
   else{
     box.style.display="block";
