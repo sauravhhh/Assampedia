@@ -1,1 +1,3 @@
-VXNlci1hZ2VudDogKgpBbGxvdzogLwpTaXRlbWFwOiBodHRwczovL2Fzc2FtcGVkaWEuY29tL3NpdGVtYXAueG1sCg==
+User-agent: *
+Allow: /
+Sitemap: https://assampedia.com/sitemap.xml
