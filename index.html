@@ -27,7 +27,6 @@
 </aside><div id="menuoverlay" onclick="closeMenu()"></div>
 <div class="contentcol">
 <div class="topbar"><div class="topword" onclick="renderHome()" style="cursor:pointer">Assam<b>pedia</b></div><button id="hamb" onclick="toggleMenu()">☰</button>
-<div class="tabs"><span id="tab-article" class="on" onclick="showArticle()">Article</span><span onclick="goKapili()">Kapili AI</span></div>
 <div class="search"><input id="q" placeholder="Search Assampedia" onfocus="openSearch()" readonly><button onclick="openSearch()">Search</button></div>
 </div>
 <div id="searchresults" style="display:none;max-width:720px;margin:8px auto 0;padding:0 16px"></div>
@@ -912,7 +911,7 @@ function renderHome(){
   const feat=['assam','kaziranga','bihu','kamakhya'].map(k=>`<p><a href="/${k}/">${articles[k].title}</a> — ${articles[k].sub}</p>`).join('');
   document.getElementById('article').innerHTML=`<h1>Welcome to Assampedia</h1><div class="sub">The free Assam encyclopedia — unofficial, and not affiliated with Wikipedia or Wikimedia.</div><p>Assampedia covers Assam's districts, cities, rivers, wildlife, culture, festivals, food, history and people — ${order.filter(k=>!['about','privacy','disclaimers','contact'].includes(k)).length} articles, plus a map.</p><h2>Featured articles</h2>${feat}<h2>Browse by category</h2><p>${catLinks}</p><h2>Explore</h2><p><a href="/assammap/">Map of Assam</a> · <a href="#" onclick="randomArticle();return false">Random article</a> · <a href="/about/">About Assampedia</a></p>`;
   window._lastArticle=document.getElementById('article').innerHTML;
-  document.getElementById('tab-article').className='on';
+  (document.getElementById('tab-article')||{}).className='on';
   closeMenu(); window.scrollTo(0,0);
 }
 function wiki(s){
@@ -1061,7 +1060,7 @@ function render(key){
   const _prevView=window._currentView; window._currentView='article:'+key;
   const _q=document.getElementById('q'); if(_q) _q.value=''; const _q2=document.getElementById('q2'); if(_q2) _q2.value=''; const _o=document.getElementById('searchoverlay'); if(_o) _o.classList.remove('open'); const _or=document.getElementById('overlayresults'); if(_or) _or.innerHTML='';
   if(_prevView && _prevView.startsWith('search:')){ history.replaceState(null,'','#'+key); } else if(location.hash.slice(1)!==key) location.hash=key;
-  document.getElementById('tab-article').className='on';
+  (document.getElementById('tab-article')||{}).className='on';
   document.getElementById('sidebar').classList.remove('open'); document.getElementById('menuoverlay').classList.remove('show'); document.getElementById('searchresults').style.display='none';
   if(key==='assammap') initAssamMap();
   window.scrollTo({top:0,behavior:'smooth'});
@@ -1102,7 +1101,7 @@ function renderRecent(){
   const meta=["about","privacy","disclaimers","contact"];
   const list=order.filter(k=>!meta.includes(k)).slice(-20).reverse();
   document.getElementById('article').innerHTML=`<h1>Recently added</h1><div class="sub">From Assampedia, the free Assam encyclopedia</div><p>The ${list.length} most recently added articles, newest first.</p><ul>${list.map(k=>`<li><a href="/${k}/">${articles[k].title}</a></li>`).join('')}</ul>`;
-  document.getElementById('tab-article').className='';
+  (document.getElementById('tab-article')||{}).className='';
   closeMenu(); window.scrollTo({top:0,behavior:'smooth'});
 }
 const ASK_STOP=new Set(['who','is','the','of','a','an','and','or','in','on','at','to','for','was','were','are','what','when','where','which','how','did','does','do','by','from','with','about','tell','me','name','list','give','as','it','its','that','this','there','here','whose','whom','wrote','written','author']);
@@ -1211,7 +1210,7 @@ function renderKapili(){
   if(_prevView3 && _prevView3.startsWith('search:')){ history.replaceState(null,'','#kapili'); } else if(location.hash.slice(1)!=='kapili') location.hash='kapili';
   document.getElementById('article').innerHTML=`<h1>Kapili AI</h1><div class="sub">Ask anything about Assam &mdash; every answer comes from Assampedia articles.</div><div class="askbox"><input id="askq" placeholder="Ask Kapili AI, e.g. Who is the first king of Assam?" onkeydown="if(event.key==='Enter')askAssampedia()"><button onclick="askAssampedia()">Ask</button></div><div id="askanswer"></div><p style="font-size:13px;color:#54595f">Try:</p><p><span class="kapili-chip" onclick="askExample('Who is the first king of Assam?')">Who is the first king of Assam?</span> <span class="kapili-chip" onclick="askExample('Who is the current Chief Minister of Assam?')">Who is the current Chief Minister of Assam?</span> <span class="kapili-chip" onclick="askExample('What is the capital of Assam?')">What is the capital of Assam?</span> <span class="kapili-chip" onclick="askExample('When was the Battle of Saraighat?')">When was the Battle of Saraighat?</span> <span class="kapili-chip" onclick="askExample('What is Bihu?')">What is Bihu?</span> <span class="kapili-chip" onclick="askExample('Who was Lachit Borphukan?')">Who was Lachit Borphukan?</span></p><h2>How it works</h2><p>Kapili AI reads only Assampedia articles and answers in their words, with the source article linked under every answer. If no article covers your question yet, it says so instead of guessing.</p><p><a href="#" onclick="renderHome();return false">&larr; Back to the main page</a> &middot; <a href="#" onclick="randomArticle();return false">Random article</a></p>`;
   window._lastArticle=document.getElementById('article').innerHTML; window._lastTitle='Kapili AI';
-  document.getElementById('tab-article').className='on';
+  (document.getElementById('tab-article')||{}).className='on';
   closeMenu(); window.scrollTo({top:0,behavior:'smooth'});
 }
 function goKapili(){
@@ -1235,7 +1234,7 @@ function renderStats(){
   const hi=`<h2>Highlights</h2><ul><li>Longest article: <a href="/${longest.k}/">${articles[longest.k].title}</a> (${longest.words.toLocaleString('en-IN')} words)</li><li>Shortest article: <a href="/${shortest.k}/">${articles[shortest.k].title}</a> (${shortest.words.toLocaleString('en-IN')} words)</li><li>Average article length: ${avg.toLocaleString('en-IN')} words</li><li>Total words: ${totalWords.toLocaleString('en-IN')}</li><li>Largest category: <a href="#" onclick="renderCategory('${cats[0].c}');return false">${cats[0].c}</a> (${cats[0].n} articles)</li><li>Newest article: <a href="/${newest}/">${articles[newest].title}</a></li><li>Oldest article: <a href="/${oldest}/">${articles[oldest].title}</a></li></ul>`;
   document.getElementById('article').innerHTML=`<h1>Statistics</h1><div class="sub">From Assampedia, the free Assam encyclopedia</div><p>Assampedia currently has <b>${total} articles</b> in <b>${cats.length} categories</b>.</p>${hi}<h2>Articles by category</h2><table><tr><th>Category</th><th>Articles</th></tr>${rows}</table><p>Last updated ${SITE_UPDATED}.</p>`;
   window._lastArticle=document.getElementById('article').innerHTML; window._lastTitle='Statistics';
-  document.getElementById('tab-article').className='';
+  (document.getElementById('tab-article')||{}).className='';
   closeMenu(); window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderCategory(cat){
@@ -1246,7 +1245,7 @@ function renderCategory(cat){
   const subs=subcats[cat]||[];
   const subsHtml=subs.length?`<h2>Subcategories</h2><p>This category has ${subs.length} subcategor${subs.length===1?'y':'ies'}:</p><ul>${subs.map(s=>`<li><a href="#" onclick="renderCategory('${s}');return false">Category: ${s}</a> (${(catLists[s]||[]).length} articles)</li>`).join('')}</ul>`:'';
   document.getElementById('article').innerHTML=`<h1>Category: ${cat}</h1><div class="sub">From Assampedia, the free Assam encyclopedia</div>${subsHtml}<h2>Articles</h2><p>${list.length} article${list.length===1?'':'s'} in this category.</p><ul>${list.map(k=>`<li><a href="/${k}/">${articles[k].title}</a></li>`).join('')}</ul>`;
-  document.getElementById('tab-article').className='';
+  (document.getElementById('tab-article')||{}).className='';
   closeMenu(); window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -1290,7 +1289,7 @@ function filterList(){
     box.innerHTML=`<div style="background:#fff;border:1px solid #a2a9b1;padding:12px 16px"><b>${list.length} result${list.length===1?'':'s'} for "${document.getElementById('q').value.trim()}"</b>${list.length?`<ul>${list.map(k=>`<li><a href="#" onclick="document.getElementById('q').value='';filterList();render('${k}');return false">${articles[k].title}</a></li>`).join('')}</ul>`:'<p>No article found.</p>'}</div>`;
   }
 }
-function showArticle(){ if(window._lastArticle){document.getElementById('article').innerHTML=window._lastArticle; document.getElementById('tab-article').className='on';} }
+function showArticle(){ if(window._lastArticle){document.getElementById('article').innerHTML=window._lastArticle; (document.getElementById('tab-article')||{}).className='on';} }
 function initAssamMap(){
   const places=[["Guwahati",26.1445,91.7362,"guwahati"],["Kaziranga National Park",26.5775,93.1716,"kaziranga"],["Majuli",27.0019,94.1833,"majuli"],["Jorhat",26.7509,94.2037,"jorhat"],["Dibrugarh",27.4728,94.9120,"dibrugarh"],["Tezpur",26.6338,92.7981,"tezpur"],["Silchar",24.8333,92.7789,"silchar"],["Sivasagar",26.9843,94.6377,"sivasagar"],["Manas National Park",26.6594,90.9355,"manas"],["Dhubri",26.0200,89.9700,"dhubri"],["Mayang (Mayong)",26.259,92.041,"mayang"],["Panimur Waterfall",25.7167,92.8233,"panimur"],["Haflong",25.17,93.02,"haflong"],["Jatinga",25.13,92.85,"jatinga"],["Hajo",26.25,91.53,"hajo"],["Sualkuchi",26.17,91.57,"sualkuchi"],["Kamakhya Temple",26.166,91.706,"kamakhya"]];
   function draw(){
@@ -1308,7 +1307,7 @@ function whatLinksHere(){
   const title=window._lastTitle||'Assam';
   const links=order.filter(k=>k!=="about"&&articles[k].title!==title&&articles[k].body.toLowerCase().includes(title.toLowerCase()));
   document.getElementById('article').innerHTML=`<h1>Pages that link to "${title}"</h1><div class="sub">From Assampedia, the free Assam encyclopedia</div>${links.length?`<p>${links.length} article${links.length===1?'':'s'} mention ${title}.</p><ul>${links.map(k=>`<li><a href="/${k}/">${articles[k].title}</a></li>`).join('')}</ul>`:`<p>No other Assampedia article mentions ${title} yet.</p>`}`;
-  document.getElementById('tab-article').className='';
+  (document.getElementById('tab-article')||{}).className='';
   closeMenu(); window.scrollTo({top:0,behavior:'smooth'});
 }
 function searchPage(){
@@ -1320,7 +1319,7 @@ function searchPage(){
   const list=order.filter(k=>!["about","privacy","disclaimers","contact"].includes(k)&&articles[k].title.toLowerCase().includes(q.toLowerCase()));
   document.getElementById('searchresults').style.display='none';
   document.getElementById('article').innerHTML=`<h1>Search results</h1><div class="sub">From Assampedia, the free Assam encyclopedia</div><p>${list.length} result${list.length===1?'':'s'} for "${q}".</p>${list.length?`<ul>${list.map(k=>`<li><a href="/${k}/">${articles[k].title}</a></li>`).join('')}</ul>`:'<p>No article found. Try another word, for example "tea", "Kaziranga" or "Majuli".</p>'}`;
-  document.getElementById('tab-article').className='';
+  (document.getElementById('tab-article')||{}).className='';
   closeMenu(); window.scrollTo({top:0,behavior:'smooth'});
 }
 function openSearch(){
