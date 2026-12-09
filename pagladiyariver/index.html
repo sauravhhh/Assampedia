@@ -32,5 +32,8 @@
 </footer>
 </div>
 </div>
+<script>
+(function(){document.querySelectorAll('.article h2').forEach(function(h){if(h.classList.contains('relhead')||h.textContent==='References')return;h.classList.add('sect');if(!h.querySelector('.sect-toggle')){var t=document.createElement('span');t.className='sect-toggle';t.innerHTML='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m16.7 8-6 6H9.3l-6-6 1.4-1.4 5.3 5.3 5.3-5.3z"/></svg>';h.appendChild(t);}h.addEventListener('click',function(){var c=h.classList.toggle('collapsed');var s=h.nextElementSibling;while(s&&s.tagName!=='H2'){s.style.display=c?'none':'';s=s.nextElementSibling;}});});})();
+</script>
 </body>
 </html>
