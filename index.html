@@ -1043,6 +1043,8 @@ function fixArticleLinks(){
   });
 }
 function render(key){
+  location.replace(key + '/');
+  return;
   const a=articles[key];
   document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.k===key));
   let info=a.info.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
