@@ -1564,15 +1564,6 @@ function restoreView(){
   if(h==='recent'){ renderRecent(); return; }
   if(h==='kapili'){ renderKapili(); return; }
   if(h && articles[h]){ render(h); return; }
-  try{
-    const v=JSON.parse(localStorage.getItem('assampedia-view')||'null');
-    if(v && v.type==='article' && articles[v.key]){ render(v.key); return; }
-    if(v && v.type==='home'){ renderHome(); return; }
-    if(v && v.type==='category'){ renderCategory(v.cat); return; }
-    if(v && v.type==='search'){ document.getElementById('q').value=v.q||''; searchPage(); return; }
-    if(v && v.type==='recent'){ renderRecent(); return; }
-    if(v && v.type==='kapili'){ renderKapili(); return; }
-  }catch(e){}
   renderHome();
 }
 window.addEventListener('hashchange', ()=>{
