@@ -10,7 +10,7 @@
 .askbox input{flex:1;padding:9px 10px;border:1px solid #a2a9b1;font-size:14px;min-width:0}
 .askbox button{padding:9px 16px;background:#36c;color:#fff;border:1px solid #36c;cursor:pointer;font-size:14px}
 .wikitable{border-collapse:collapse;width:100%;margin:10px 0}.wikitable th,.wikitable td{border:1px solid #a2a9b1;padding:6px 10px;text-align:left}.wikitable th{background:#eaecf0}.kapili-chip{display:inline-block;border:1px solid #a2a9b1;background:#f8f9fa;border-radius:16px;padding:6px 12px;margin:0 6px 8px 0;cursor:pointer;font-size:13px}.kapili-chip:hover{background:#eaecf0}table:not([class]){border-collapse:collapse;width:100%;margin:10px 0}table:not([class]) th,table:not([class]) td{border:1px solid #a2a9b1;padding:6px 10px;text-align:left}table:not([class]) th{background:#eaecf0}
-@media(max-width:760px){#sideclose{display:block}}</style>
+@media(max-width:760px){#sideclose{display:block}}.adm-btn{padding:4px 10px;background:#f8f9fa;border:1px solid #a2a9b1;cursor:pointer;font-size:13px}.adm-btn:hover{background:#eaecf0}.adm-btn.primary{background:#36c;color:#fff;border-color:#36c}.adm-btn.primary:hover{background:#2a4b8d}</style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffffff">
@@ -22,7 +22,7 @@
 <div class="page">
 <aside class="sidebar" id="sidebar"><button id="sideclose" onclick="closeMenu()">✕</button>
 <div class="wordmark" onclick="renderHome()" style="cursor:pointer"><div class="w">Assam<b>pedia</b></div><div class="tag">The Free Assam<br>Encyclopedia</div></div>
-<div class="sidebox"><h3>Navigation</h3><a onclick="renderHome()">Main page</a><a onclick="closeMenu();goKapili()">Kapili AI</a><a onclick="randomArticle()">Random article</a><a onclick="renderRecent()">Recently added</a><a onclick="renderStats()">Statistics</a><a href="/assammap/">Map of Assam</a><a href="/about/">About Assampedia</a></div>
+<div class="sidebox"><h3>Navigation</h3><a onclick="renderHome()">Main page</a><a onclick="closeMenu();goKapili()">Kapili AI</a><a onclick="randomArticle()">Random article</a><a onclick="renderRecent()">Recently added</a><a onclick="renderStats()">Statistics</a><a onclick="renderAdmin()">Admin</a><a href="/assammap/">Map of Assam</a><a href="/about/">About Assampedia</a></div>
 <div class="sidebox"><h3>Categories</h3><a onclick="renderCategory('Districts')">Districts</a><a onclick="renderCategory('Cities')">Cities</a><a onclick="renderCategory('Nature and wildlife')">Nature and wildlife</a><a onclick="renderCategory('Culture and festivals')">Culture and festivals</a><a onclick="renderCategory('History and people')">History and people</a><a onclick="renderCategory('Assamese cuisine')">Assamese cuisine</a><a onclick="renderCategory('Assam')">All articles</a></div>
 </aside><div id="menuoverlay" onclick="closeMenu()"></div>
 <div class="contentcol">
@@ -1531,6 +1531,228 @@ function renderStats(){
   (document.getElementById('tab-article')||{}).className='';
   closeMenu(); window.scrollTo({top:0,behavior:'smooth'});
 }
+/* ---------- Admin panel (#admin) ---------- */
+const ADMIN_META=["about","privacy","disclaimers","contact"];
+function adminCats(){ return Object.keys(catLists).filter(c=>Array.isArray(catLists[c])).sort((a,b)=>a.localeCompare(b)); }
+function adminKeys(){ return order.filter(k=>!ADMIN_META.includes(k)); }
+function adminEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function adminKeyFromTitle(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g,''); }
+function adminDraft(){ try{ return JSON.parse(localStorage.getItem('assampedia-admin-draft')||'null'); }catch(e){ return null; } }
+function adminSaveDraft(d){ try{ localStorage.setItem('assampedia-admin-draft', JSON.stringify(d)); }catch(e){} }
+function adminClearDraft(){ try{ localStorage.removeItem('assampedia-admin-draft'); }catch(e){} }
+function adminFormData(){
+  const info=[];
+  document.querySelectorAll('#admInfoRows .adm-row').forEach(r=>{
+    const l=r.querySelector('.adm-l').value.trim();
+    const v=r.querySelector('.adm-v').value.trim();
+    if(l) info.push([l,v]);
+  });
+  return {mode:document.getElementById('admMode').value, key:document.getElementById('admKey').value.trim().toLowerCase(), title:document.getElementById('admTitle').value.trim(), sub:document.getElementById('admSub').value.trim(), cat:document.getElementById('admCat').value, type:document.getElementById('admType').value.trim(), info:info, body:document.getElementById('admBody').value};
+}
+function adminSaveDraftCurrent(){ const f=document.getElementById('admForm'); if(!f) return; adminSaveDraft(adminFormData()); }
+function adminAddInfoRow(l,v){
+  const d=document.createElement('div'); d.className='adm-row'; d.style.cssText='display:flex;gap:6px;margin-bottom:6px';
+  d.innerHTML='<input class="adm-l" placeholder="Label" value="'+adminEsc(l||'')+'" style="flex:1;padding:7px;border:1px solid #a2a9b1;min-width:0"><input class="adm-v" placeholder="Value" value="'+adminEsc(v||'')+'" style="flex:2;padding:7px;border:1px solid #a2a9b1;min-width:0"><button type="button" class="adm-btn" onclick="this.parentNode.remove()">Remove</button>';
+  document.getElementById('admInfoRows').appendChild(d);
+}
+function adminSetInfoRows(rows){
+  const box=document.getElementById('admInfoRows'); box.innerHTML='';
+  (rows||[]).forEach(r=>adminAddInfoRow(r[0],r[1]));
+  if(!rows || !rows.length) adminAddInfoRow('','');
+}
+function adminKeySuggest(){
+  if(document.getElementById('admMode').value!=='add') return;
+  if(window._adminKeyTouched) return;
+  document.getElementById('admKey').value=adminKeyFromTitle(document.getElementById('admTitle').value);
+}
+function adminFillForm(d){
+  document.getElementById('admMode').value=d.mode||'add';
+  document.getElementById('admEditKey').value=(d.mode==='edit')?d.key:'';
+  document.getElementById('admTitle').value=d.title||'';
+  document.getElementById('admSub').value=d.sub||'From Assampedia, the free Assam encyclopedia';
+  document.getElementById('admKey').value=d.key||'';
+  document.getElementById('admKey').readOnly=(d.mode==='edit');
+  const catSel=document.getElementById('admCat');
+  if(d.cat && Array.from(catSel.options).some(o=>o.value===d.cat)) catSel.value=d.cat;
+  document.getElementById('admType').value=d.type||'';
+  document.getElementById('admBody').value=d.body||'';
+  adminSetInfoRows(d.info||[]);
+  document.getElementById('admFormHead').textContent=(d.mode==='edit')?('Edit article: '+(d.title||d.key)):'Add article';
+  window._adminKeyTouched=!!d.key;
+}
+function adminDiscardDraft(){
+  adminClearDraft();
+  adminNew();
+  document.getElementById('admDraftNote').innerHTML='';
+}
+function adminNew(){
+  adminClearDraft();
+  window._adminKeyTouched=false;
+  document.getElementById('admMode').value='add';
+  document.getElementById('admEditKey').value='';
+  document.getElementById('admTitle').value='';
+  document.getElementById('admSub').value='From Assampedia, the free Assam encyclopedia';
+  document.getElementById('admKey').value='';
+  document.getElementById('admKey').readOnly=false;
+  document.getElementById('admType').value='';
+  document.getElementById('admBody').value='';
+  adminSetInfoRows([]);
+  document.getElementById('admFormHead').textContent='Add article';
+  document.getElementById('admErr').textContent='';
+  document.getElementById('admOut').style.display='none';
+  document.getElementById('admFormHead').scrollIntoView({behavior:'smooth'});
+}
+function adminEdit(k){
+  const a=articles[k]; if(!a) return;
+  const typeRow=(a.info||[]).find(r=>r[0]==='Type');
+  const rest=(a.info||[]).filter(r=>r[0]!=='Type');
+  adminFillForm({mode:'edit', key:k, title:a.title, sub:a.sub, cat:articleCat(k), type:typeRow?typeRow[1]:'', info:rest, body:a.body});
+  adminSaveDraftCurrent();
+  document.getElementById('admDraftNote').innerHTML='';
+  document.getElementById('admErr').textContent='';
+  document.getElementById('admOut').style.display='none';
+  document.getElementById('admFormHead').scrollIntoView({behavior:'smooth'});
+}
+function adminCodeFor(key, art, mode, cat){
+  const bodyEsc=art.body.replace(/\\/g,'\\\\').replace(/`/g,'\\`').replace(/\$\{/g,'\\${').replace(/<\/script>/gi,'<\\/script>');
+  const entry=key+':{title:'+JSON.stringify(art.title)+',sub:'+JSON.stringify(art.sub)+',info:'+JSON.stringify(art.info)+',body:`'+bodyEsc+'`}';
+  if(mode==='edit'){
+    return '// Replace the existing "'+key+'" entry in the articles object with:\n'+entry+',\n// The key stays in order and in its category list, so no order or category change is needed.';
+  }
+  return '// 1) Add this entry to the articles object (just before the closing };):\n'+entry+',\n// 2) Append "'+key+'" to the end of the order array.\n// 3) Append "'+key+'" to catLists["'+cat+'"].';
+}
+function adminSubmit(){
+  const d=adminFormData();
+  const err=document.getElementById('admErr'); err.textContent='';
+  if(!d.title){ err.textContent='Title is required.'; return; }
+  if(!d.cat){ err.textContent='Category is required.'; return; }
+  if(!/^[a-z0-9]+$/.test(d.key)){ err.textContent='Key must be lowercase letters and numbers only, with no spaces.'; return; }
+  if(d.mode==='add' && articles[d.key]){ err.textContent='An article with key "'+d.key+'" already exists. Choose a different key.'; return; }
+  if(d.mode==='edit' && d.key!==document.getElementById('admEditKey').value){ err.textContent='The key cannot be changed when editing.'; return; }
+  const info=[];
+  if(d.type) info.push(['Type', d.type]);
+  d.info.forEach(r=>info.push(r));
+  const art={title:d.title, sub:d.sub||'From Assampedia, the free Assam encyclopedia', info:info, body:d.body};
+  adminSaveDraft({mode:d.mode, key:d.key, title:art.title, sub:art.sub, cat:d.cat, type:d.type, info:d.info, body:d.body});
+  document.getElementById('admCode').textContent=adminCodeFor(d.key, art, d.mode, d.cat);
+  document.getElementById('admCopyMsg').textContent='';
+  document.getElementById('admOutMsg').textContent=(d.mode==='add'?'Draft saved in this browser. Copy the code below and send it to Shaktiman to publish.':'Updated code ready. Copy it below and send it to Shaktiman to publish — the live article is unchanged until then.');
+  document.getElementById('admOut').style.display='block';
+  document.getElementById('admOut').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function adminCopy(){
+  const t=document.getElementById('admCode').textContent;
+  const msg=document.getElementById('admCopyMsg');
+  const done=()=>{ msg.textContent='Copied!'; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done).catch(()=>{ adminSelectCode(); });
+  } else { adminSelectCode(); }
+}
+function adminSelectCode(){
+  const el=document.getElementById('admCode');
+  const r=document.createRange(); r.selectNodeContents(el);
+  const sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  document.getElementById('admCopyMsg').textContent='Code selected — press Ctrl+C to copy.';
+}
+function adminDelete(k){
+  const a=articles[k]; if(!a) return;
+  if(!confirm('Delete "'+a.title+'" (key: '+k+')?\n\nThis only prepares a removal note. Nothing is deleted from the live site by this panel.')) return;
+  const out=document.getElementById('admOut');
+  out.style.display='block';
+  document.getElementById('admOutMsg').textContent='Removal note for "'+a.title+'" (key: '+k+').';
+  document.getElementById('admCode').textContent='// To delete the article "'+a.title+'", remove the key "'+k+'" from:\n// 1) the articles object in index.html (the '+k+':{...} entry),\n// 2) the order array,\n// 3) its category list in catLists,\n// 4) its static page folder /'+k+'/ (and its index.html),\n// 5) the sitemap (regenerate sitemap.xml).\n// Then publish. Nothing has been deleted yet — this panel only drafts changes.';
+  document.getElementById('admCopyMsg').textContent='';
+  out.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function adminFiltered(){
+  const q=(window._adminQ||'').toLowerCase();
+  let list=adminKeys().filter(k=>!q||articles[k].title.toLowerCase().includes(q)||k.includes(q));
+  const s=window._adminSort||{col:'title',dir:1};
+  list.sort((a,b)=>{
+    let va,vb;
+    if(s.col==='key'){ va=a; vb=b; }
+    else if(s.col==='cat'){ va=articleCat(a); vb=articleCat(b); }
+    else { va=articles[a].title; vb=articles[b].title; }
+    const c=String(va).localeCompare(String(vb));
+    return c!==0?c*s.dir:(a<b?-1:1);
+  });
+  return list;
+}
+function adminRenderTable(){
+  const tb=document.getElementById('admTbody'); if(!tb) return;
+  const list=adminFiltered();
+  const s=window._adminSort||{col:'title',dir:1};
+  document.getElementById('admCount').textContent=list.length+' article'+(list.length===1?'':'s');
+  const ind={title:'',key:'',cat:''};
+  ind[s.col]=s.dir===1?'▲':'▼';
+  document.getElementById('admSortTitle').textContent=ind.title;
+  document.getElementById('admSortKey').textContent=ind.key;
+  document.getElementById('admSortCat').textContent=ind.cat;
+  tb.innerHTML=list.map(k=>'<tr><td>'+adminEsc(articles[k].title)+'</td><td>'+k+'</td><td>'+adminEsc(articleCat(k))+'</td><td><a href="/'+k+'/">View</a></td><td><button class="adm-btn" onclick="adminEdit(\''+k+'\')">Edit</button></td><td><button class="adm-btn" onclick="adminDelete(\''+k+'\')">Delete</button></td></tr>').join('');
+}
+function adminOnSearch(v){ window._adminQ=v; adminRenderTable(); }
+function adminSortBy(col){
+  const s=window._adminSort||{col:'title',dir:1};
+  if(s.col===col){ s.dir=-s.dir; } else { s.col=col; s.dir=1; }
+  window._adminSort=s; adminRenderTable();
+}
+function adminClearForm(){
+  adminNew();
+  document.getElementById('admDraftNote').innerHTML='';
+}
+function adminInitForm(){
+  const f=document.getElementById('admForm');
+  if(!f) return;
+  f.addEventListener('input', ()=>{ adminSaveDraftCurrent(); });
+  document.getElementById('admTitle').addEventListener('input', ()=>{ adminKeySuggest(); });
+  document.getElementById('admKey').addEventListener('input', ()=>{ window._adminKeyTouched=true; });
+  const d=adminDraft();
+  if(d){
+    adminFillForm(d);
+    document.getElementById('admDraftNote').innerHTML='<p style="color:#54595f">Draft restored from this browser. <a href="#" onclick="adminDiscardDraft();return false">Discard draft</a></p>';
+  } else {
+    adminSetInfoRows([]);
+  }
+}
+function renderAdmin(){
+  const _prev=window._currentView; window._currentView='admin';
+  if(_prev && _prev.startsWith('search:')){ history.replaceState(null,'','#admin'); } else if(location.hash.slice(1)!=='admin') location.hash='admin';
+  const keys=adminKeys();
+  const total=keys.length;
+  const cats=adminCats();
+  const catRows=cats.map(c=>({c:c,n:catLists[c].length})).sort((a,b)=>b.n-a.n);
+  const newest=keys.slice(-10).reverse();
+  const catOpts=cats.map(c=>'<option value="'+adminEsc(c)+'">'+adminEsc(c)+'</option>').join('');
+  document.getElementById('article').innerHTML=
+  '<h1>Admin</h1><div class="sub">Assampedia admin panel — manage articles and see stats</div>'
+  +'<div class="catbox" style="border-left:4px solid #36c"><b>Please note:</b> Assampedia is a static site. Changes you draft here are saved in this browser as drafts. To make them live, copy the code and send it to Shaktiman to publish.</div>'
+  +'<h2>Stats</h2><p>Assampedia currently has <b>'+total+' articles</b> in <b>'+cats.length+' categories</b>.</p>'
+  +'<table><tr><th>Category</th><th>Articles</th></tr>'+catRows.map(x=>'<tr><td><a href="#" onclick="renderCategory(\''+x.c+'\');return false">'+adminEsc(x.c)+'</a></td><td>'+x.n+'</td></tr>').join('')+'</table>'
+  +'<h2>Newest articles</h2><ul>'+newest.map(k=>'<li><a href="/'+k+'/">'+adminEsc(articles[k].title)+'</a></li>').join('')+'</ul>'
+  +'<h2>All articles</h2>'
+  +'<div class="askbox" style="margin-bottom:10px"><input id="admQ" placeholder="Search by title or key" value="'+adminEsc(window._adminQ||'')+'" oninput="adminOnSearch(this.value)"><button onclick="adminOnSearch(document.getElementById(\'admQ\').value)">Search</button></div>'
+  +'<p><button class="adm-btn primary" onclick="adminNew()">+ Add article</button> <span id="admCount"></span></p>'
+  +'<div style="overflow-x:auto"><table><thead><tr><th onclick="adminSortBy(\'title\')" style="cursor:pointer">Title <span id="admSortTitle"></span></th><th onclick="adminSortBy(\'key\')" style="cursor:pointer">Key <span id="admSortKey"></span></th><th onclick="adminSortBy(\'cat\')" style="cursor:pointer">Category <span id="admSortCat"></span></th><th>View</th><th>Edit</th><th>Delete</th></tr></thead><tbody id="admTbody"></tbody></table></div>'
+  +'<h2 id="admFormHead">Add article</h2><div id="admDraftNote"></div>'
+  +'<form id="admForm" onsubmit="adminSubmit();return false">'
+  +'<input type="hidden" id="admMode" value="add"><input type="hidden" id="admEditKey" value="">'
+  +'<p><label>Title *<br><input id="admTitle" style="width:100%;padding:8px;border:1px solid #a2a9b1"></label></p>'
+  +'<p><label>Subtitle<br><input id="admSub" value="From Assampedia, the free Assam encyclopedia" style="width:100%;padding:8px;border:1px solid #a2a9b1"></label></p>'
+  +'<p><label>Key (lowercase, no spaces) *<br><input id="admKey" style="width:100%;padding:8px;border:1px solid #a2a9b1"></label><br><span style="font-size:13px;color:#54595f">Used in the article URL, e.g. /key/</span></p>'
+  +'<p><label>Category *<br><select id="admCat" style="width:100%;padding:8px;border:1px solid #a2a9b1">'+catOpts+'</select></label></p>'
+  +'<p><label>Infobox type<br><input id="admType" placeholder="e.g. Surname" style="width:100%;padding:8px;border:1px solid #a2a9b1"></label></p>'
+  +'<p><b>Infobox rows</b></p><div id="admInfoRows"></div><p><button type="button" class="adm-btn" onclick="adminAddInfoRow(\'\',\'\')">+ Add row</button></p>'
+  +'<p><label>Body (HTML)<br><textarea id="admBody" rows="10" placeholder="<p>...</p>" style="width:100%;padding:8px;border:1px solid #a2a9b1"></textarea></label></p>'
+  +'<p><button type="submit" class="adm-btn primary">Generate code</button> <button type="button" class="adm-btn" onclick="adminClearForm()">Clear</button> <span id="admErr" style="color:#b00"></span></p>'
+  +'</form>'
+  +'<div id="admOut" style="display:none"><h2>Code</h2><p id="admOutMsg"></p><pre id="admCode" style="white-space:pre-wrap;word-break:break-word;background:#f8f9fa;border:1px solid #a2a9b1;padding:12px;font-size:13px;overflow:auto"></pre><p><button class="adm-btn primary" onclick="adminCopy()">Copy code</button> <span id="admCopyMsg"></span></p></div>';
+  adminRenderTable();
+  adminInitForm();
+  window._lastArticle=document.getElementById('article').innerHTML; window._lastTitle='Admin';
+  (document.getElementById('tab-article')||{}).className='';
+  closeMenu(); window.scrollTo({top:0,behavior:'smooth'});
+}
+
 function renderCategory(cat){
   try{ localStorage.setItem('assampedia-view', JSON.stringify({type:'category',cat:cat})); }catch(e){}
   const _prevView2=window._currentView; window._currentView='category:'+cat;
@@ -1642,6 +1864,7 @@ function restoreView(){
   if(h.startsWith('search:')){ document.getElementById('q').value=decodeURIComponent(h.slice(7)); searchPage(); return; }
   if(h==='recent'){ renderRecent(); return; }
   if(h==='kapili'){ renderKapili(); return; }
+  if(h==='admin'){ renderAdmin(); return; }
   if(h && articles[h]){ render(h); return; }
   renderHome();
 }
@@ -1653,6 +1876,7 @@ window.addEventListener('hashchange', ()=>{
   if(h.startsWith('search:')){ const q=decodeURIComponent(h.slice(7)); if(window._currentView!=='search:'+q){ document.getElementById('q').value=q; searchPage(); } return; }
   if(h==='recent'){ if(window._currentView!=='recent') renderRecent(); return; }
   if(h==='kapili'){ if(window._currentView!=='kapili') renderKapili(); return; }
+  if(h==='admin'){ if(window._currentView!=='admin') renderAdmin(); return; }
   if(articles[h] && h!==window._currentKey) render(h);
 });
 restoreView();
