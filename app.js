@@ -22,42 +22,45 @@ function renderHome(){
   const meta=['about','privacy','disclaimers','contact'];
   const total=order.filter(k=>!meta.includes(k)).length;
   const cats=['Districts','Cities','Nature and wildlife','Culture and festivals','History and people','Assamese cuisine','Transport','Politics','Parliamentary constituency','Tourist destinations','Assembly constituency','Guwahati localities','Ethnic groups','Languages'];
-  const palette=['#1b6b3a','#e9a13b','#3f9142','#c2437a','#c0532b','#b7791f','#1d6fa5','#7c4dbd','#0f766e','#d97706','#2563eb','#db2777','#059669','#9333ea'];
-  const catLinks=cats.map((c,i)=>`<a class="catchip" style="--c:${palette[i%palette.length]}" href="#" onclick="renderCategory('${c}');return false"><span>${c}</span><b>${catLists[c].length}</b></a>`).join('');
-  const featDesc={assam:'The state in north-eastern India along the Brahmaputra and Barak valleys.',kaziranga:'National park famous for the one-horned rhinoceros.',bihu:'The spring festival and Assamese New Year celebrations.',kamakhya:'Temple of Goddess Kamakhya on Nilachal Hill, Guwahati.'};
-  const featCols={assam:'#1b6b3a',kaziranga:'#3f9142',bihu:'#e9a13b',kamakhya:'#c0532b'};
-  const feat=['assam','kaziranga','bihu','kamakhya'].map(k=>`<a class="featcard" style="--c:${featCols[k]}" href="/${k}/"><b>${articles[k].title}</b><span>${featDesc[k]}</span><span class="featgo">Read article \u2192</span></a>`).join('');
-  const recent=order.filter(k=>!meta.includes(k)).slice(-8).reverse().map((k,i)=>`<li><a style="--c:${palette[i%palette.length]}" href="/${k}/">${articles[k].title}</a></li>`).join('');
+  const palette=[['#1b6b3a','#e4f2e7'],['#1d6fa5','#e3f0f8'],['#2e7d32','#e6f4e3'],['#c2437a','#fbe7f0'],['#c0532b','#fbe9e0'],['#b7791f','#fdf3da'],['#0f766e','#dff3f0'],['#7c4dbd','#efe8fb'],['#2563eb','#e4ebfd'],['#d97706','#fdf0d5'],['#9333ea','#f3e8fd'],['#db2777','#fce4f1'],['#059669','#dcf5ec'],['#b91c1c','#fde8e8']];
+  const catLinks=cats.map((c,i)=>`<a class="cattile" style="--c:${palette[i][0]};--bg:${palette[i][1]}" href="#" onclick="renderCategory('${c}');return false"><span>${c}</span><b>${catLists[c].length}</b></a>`).join('');
+  const feat=[
+    ['assam','Brahmaputra and Barak valleys.','#1b6b3a','#e4f2e7'],
+    ['kaziranga','Home of the one-horned rhino.','#2e7d32','#e9f6e4'],
+    ['bihu','Spring festival, Assamese New Year.','#b7791f','#fdf3da'],
+    ['kamakhya','Temple on Nilachal Hill, Guwahati.','#c0532b','#fbe9e0']
+  ].map(f=>`<a class="feattile" style="--c:${f[2]};--bg:${f[3]}" href="/${f[0]}/"><b>${articles[f[0]].title}</b><span>${f[1]}</span><span class="featgo">\u2192</span></a>`).join('');
+  const recent=order.filter(k=>!meta.includes(k)).slice(-8).reverse().map((k,i)=>`<li><a href="/${k}/"><span class="rnum" style="--c:${palette[i][0]};--bg:${palette[i][1]}">${i+1}</span><span>${articles[k].title}</span></a></li>`).join('');
   document.getElementById('article').innerHTML=`
   <section class="homehero">
+    <div class="herodots" aria-hidden="true"><i style="background:#1b6b3a"></i><i style="background:#e9a13b"></i><i style="background:#c0532b"></i><i style="background:#1d6fa5"></i><i style="background:#c2437a"></i></div>
     <h1>Welcome to Assampedia</h1>
-    <div class="sub">The free Assam encyclopedia — not affiliated with Wikipedia or Wikimedia.</div>
-    <p class="homeintro">Assampedia covers Assam's districts, cities, rivers, wildlife, culture, festivals, food, history and people.</p>
+    <p class="homeintro">The free encyclopedia of Assam \u2014 its land, people, culture and history.</p>
     <div class="homestats" aria-label="Assampedia at a glance">
-      <span><b>${total.toLocaleString('en-IN')}</b> articles</span>
-      <span><b>${cats.length}</b> main categories</span>
-      <span>Updated <b>${SITE_UPDATED}</b></span>
+      <div><b style="color:#1b6b3a">${total.toLocaleString('en-IN')}</b><span>articles</span></div>
+      <div><b style="color:#b7791f">${cats.length}</b><span>categories</span></div>
+      <div><b style="color:#1d6fa5">${SITE_UPDATED.replace(' December ',' Dec ')}</b><span>last updated</span></div>
     </div>
     <div class="homeactions">
-      <button type="button" class="homebtn primary" onclick="openSearch()">Search Assampedia</button>
       <button type="button" class="homebtn amber" onclick="randomArticle()">Random article</button>
       <button type="button" class="homebtn blue" onclick="closeMenu();goKapili()">Ask Kapili AI</button>
       <a class="homebtn rust" href="/assammap/">Map of Assam</a>
     </div>
+    <p class="heronote">Not affiliated with Wikipedia or Wikimedia.</p>
   </section>
-  <h2 class="homesec">Featured articles</h2>
+  <h2 class="homesec" style="--c:#1b6b3a">Featured</h2>
   <div class="featgrid">${feat}</div>
-  <h2 class="homesec sec-cat">Browse by category</h2>
+  <h2 class="homesec" style="--c:#b7791f">Browse by category</h2>
   <nav class="catgrid" aria-label="Browse by category">${catLinks}</nav>
-  <h2 class="homesec sec-recent">Recently added</h2>
-  <ul class="recentlist">${recent}</ul>
+  <h2 class="homesec" style="--c:#c0532b">Recently added</h2>
+  <ol class="recentlist">${recent}</ol>
   <p class="homemore"><a href="#" onclick="renderRecent();return false">See all recently added \u2192</a></p>
-  <h2 class="homesec sec-explore">Explore</h2>
+  <h2 class="homesec" style="--c:#1d6fa5">Explore</h2>
   <div class="exploregrid">
-    <a class="explorecard" style="--c:#1b6b3a" href="/assammap/"><b>Map of Assam</b><span>Districts and places on the map</span></a>
-    <a class="explorecard" style="--c:#e9a13b" href="#" onclick="randomArticle();return false"><b>Random article</b><span>Discover something new</span></a>
-    <a class="explorecard" style="--c:#1d6fa5" href="#" onclick="renderStats();return false"><b>Statistics</b><span>Articles and categories in numbers</span></a>
-    <a class="explorecard" style="--c:#c2437a" href="/about/"><b>About Assampedia</b><span>What this encyclopedia is</span></a>
+    <a class="exploretile" style="--c:#1b6b3a;--bg:#e4f2e7" href="/assammap/"><b>Map of Assam</b><span>Districts and places</span></a>
+    <a class="exploretile" style="--c:#b7791f;--bg:#fdf3da" href="#" onclick="randomArticle();return false"><b>Random article</b><span>Discover something new</span></a>
+    <a class="exploretile" style="--c:#1d6fa5;--bg:#e3f0f8" href="#" onclick="renderStats();return false"><b>Statistics</b><span>Assampedia in numbers</span></a>
+    <a class="exploretile" style="--c:#c2437a;--bg:#fbe7f0" href="/about/"><b>About</b><span>What Assampedia is</span></a>
   </div>`;
   window._lastArticle=document.getElementById('article').innerHTML;
   (document.getElementById('tab-article')||{}).className='on';
