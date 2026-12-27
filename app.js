@@ -19,10 +19,44 @@ function renderHome(){
   const _prevView3=window._currentView; window._currentView='home'; window._currentKey=null; window._lastTitle='Assampedia';
   try{ localStorage.setItem('assampedia-view', JSON.stringify({type:'home'})); }catch(e){}
   if(location.hash){ history.replaceState(null,'',location.pathname+location.search); }
+  const meta=['about','privacy','disclaimers','contact'];
+  const total=order.filter(k=>!meta.includes(k)).length;
   const cats=['Districts','Cities','Nature and wildlife','Culture and festivals','History and people','Assamese cuisine','Transport','Politics','Parliamentary constituency','Tourist destinations','Assembly constituency','Guwahati localities','Ethnic groups','Languages'];
-  const catLinks=cats.map(c=>`<a href="#" onclick="renderCategory('${c}');return false">${c} (${catLists[c].length})</a>`).join(' · ');
-  const feat=['assam','kaziranga','bihu','kamakhya'].map(k=>`<p><a href="/${k}/">${articles[k].title}</a> — ${articles[k].sub}</p>`).join('');
-  document.getElementById('article').innerHTML=`<h1>Welcome to Assampedia</h1><div class="sub">The free Assam encyclopedia — not affiliated with Wikipedia or Wikimedia.</div><p>Assampedia covers Assam's districts, cities, rivers, wildlife, culture, festivals, food, history and people — ${order.filter(k=>!['about','privacy','disclaimers','contact'].includes(k)).length} articles, plus a map.</p><h2>Featured articles</h2>${feat}<h2>Browse by category</h2><p>${catLinks}</p><h2>Explore</h2><p><a href="/assammap/">Map of Assam</a> · <a href="#" onclick="randomArticle();return false">Random article</a> · <a href="/about/">About Assampedia</a></p>`;
+  const catLinks=cats.map(c=>`<a class="catchip" href="#" onclick="renderCategory('${c}');return false"><span>${c}</span><b>${catLists[c].length}</b></a>`).join('');
+  const featDesc={assam:'The state in north-eastern India along the Brahmaputra and Barak valleys.',kaziranga:'National park famous for the one-horned rhinoceros.',bihu:'The spring festival and Assamese New Year celebrations.',kamakhya:'Temple of Goddess Kamakhya on Nilachal Hill, Guwahati.'};
+  const feat=['assam','kaziranga','bihu','kamakhya'].map(k=>`<a class="featcard" href="/${k}/"><b>${articles[k].title}</b><span>${featDesc[k]}</span><span class="featgo">Read article \u2192</span></a>`).join('');
+  const recent=order.filter(k=>!meta.includes(k)).slice(-8).reverse().map(k=>`<li><a href="/${k}/">${articles[k].title}</a></li>`).join('');
+  document.getElementById('article').innerHTML=`
+  <section class="homehero">
+    <h1>Welcome to Assampedia</h1>
+    <div class="sub">The free Assam encyclopedia — not affiliated with Wikipedia or Wikimedia.</div>
+    <p class="homeintro">Assampedia covers Assam's districts, cities, rivers, wildlife, culture, festivals, food, history and people.</p>
+    <div class="homestats" aria-label="Assampedia at a glance">
+      <span><b>${total.toLocaleString('en-IN')}</b> articles</span>
+      <span><b>${cats.length}</b> main categories</span>
+      <span>Updated <b>${SITE_UPDATED}</b></span>
+    </div>
+    <div class="homeactions">
+      <button type="button" class="homebtn primary" onclick="openSearch()">Search Assampedia</button>
+      <button type="button" class="homebtn" onclick="randomArticle()">Random article</button>
+      <button type="button" class="homebtn" onclick="closeMenu();goKapili()">Ask Kapili AI</button>
+      <a class="homebtn" href="/assammap/">Map of Assam</a>
+    </div>
+  </section>
+  <h2 class="homesec">Featured articles</h2>
+  <div class="featgrid">${feat}</div>
+  <h2 class="homesec">Browse by category</h2>
+  <nav class="catgrid" aria-label="Browse by category">${catLinks}</nav>
+  <h2 class="homesec">Recently added</h2>
+  <ul class="recentlist">${recent}</ul>
+  <p class="homemore"><a href="#" onclick="renderRecent();return false">See all recently added \u2192</a></p>
+  <h2 class="homesec">Explore</h2>
+  <div class="exploregrid">
+    <a class="explorecard" href="/assammap/"><b>Map of Assam</b><span>Districts and places on the map</span></a>
+    <a class="explorecard" href="#" onclick="randomArticle();return false"><b>Random article</b><span>Discover something new</span></a>
+    <a class="explorecard" href="#" onclick="renderStats();return false"><b>Statistics</b><span>Articles and categories in numbers</span></a>
+    <a class="explorecard" href="/about/"><b>About Assampedia</b><span>What this encyclopedia is</span></a>
+  </div>`;
   window._lastArticle=document.getElementById('article').innerHTML;
   (document.getElementById('tab-article')||{}).className='on';
   closeMenu(); window.scrollTo(0,0);
@@ -831,8 +865,8 @@ function initAssamMap(){
   if(window.L) draw();
   else { const s=document.createElement('script'); s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; s.onload=draw; document.head.appendChild(s); }
 }
-function toggleMenu(){ document.getElementById('sidebar').classList.toggle('open'); document.getElementById('menuoverlay').classList.toggle('show'); }
-function closeMenu(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('menuoverlay').classList.remove('show'); }
+function toggleMenu(){ var o=document.getElementById('sidebar').classList.toggle('open'); document.getElementById('menuoverlay').classList.toggle('show',o); var h=document.getElementById('hamb'); if(h)h.setAttribute('aria-expanded',o?'true':'false'); }
+function closeMenu(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('menuoverlay').classList.remove('show'); var h=document.getElementById('hamb'); if(h)h.setAttribute('aria-expanded','false'); }
 function whatLinksHere(){
   const title=window._lastTitle||'Assam';
   if(!window.__fullDataReady){
