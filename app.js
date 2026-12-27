@@ -22,10 +22,12 @@ function renderHome(){
   const meta=['about','privacy','disclaimers','contact'];
   const total=order.filter(k=>!meta.includes(k)).length;
   const cats=['Districts','Cities','Nature and wildlife','Culture and festivals','History and people','Assamese cuisine','Transport','Politics','Parliamentary constituency','Tourist destinations','Assembly constituency','Guwahati localities','Ethnic groups','Languages'];
-  const catLinks=cats.map(c=>`<a class="catchip" href="#" onclick="renderCategory('${c}');return false"><span>${c}</span><b>${catLists[c].length}</b></a>`).join('');
+  const palette=['#1b6b3a','#e9a13b','#3f9142','#c2437a','#c0532b','#b7791f','#1d6fa5','#7c4dbd','#0f766e','#d97706','#2563eb','#db2777','#059669','#9333ea'];
+  const catLinks=cats.map((c,i)=>`<a class="catchip" style="--c:${palette[i%palette.length]}" href="#" onclick="renderCategory('${c}');return false"><span>${c}</span><b>${catLists[c].length}</b></a>`).join('');
   const featDesc={assam:'The state in north-eastern India along the Brahmaputra and Barak valleys.',kaziranga:'National park famous for the one-horned rhinoceros.',bihu:'The spring festival and Assamese New Year celebrations.',kamakhya:'Temple of Goddess Kamakhya on Nilachal Hill, Guwahati.'};
-  const feat=['assam','kaziranga','bihu','kamakhya'].map(k=>`<a class="featcard" href="/${k}/"><b>${articles[k].title}</b><span>${featDesc[k]}</span><span class="featgo">Read article \u2192</span></a>`).join('');
-  const recent=order.filter(k=>!meta.includes(k)).slice(-8).reverse().map(k=>`<li><a href="/${k}/">${articles[k].title}</a></li>`).join('');
+  const featCols={assam:'#1b6b3a',kaziranga:'#3f9142',bihu:'#e9a13b',kamakhya:'#c0532b'};
+  const feat=['assam','kaziranga','bihu','kamakhya'].map(k=>`<a class="featcard" style="--c:${featCols[k]}" href="/${k}/"><b>${articles[k].title}</b><span>${featDesc[k]}</span><span class="featgo">Read article \u2192</span></a>`).join('');
+  const recent=order.filter(k=>!meta.includes(k)).slice(-8).reverse().map((k,i)=>`<li><a style="--c:${palette[i%palette.length]}" href="/${k}/">${articles[k].title}</a></li>`).join('');
   document.getElementById('article').innerHTML=`
   <section class="homehero">
     <h1>Welcome to Assampedia</h1>
@@ -38,24 +40,24 @@ function renderHome(){
     </div>
     <div class="homeactions">
       <button type="button" class="homebtn primary" onclick="openSearch()">Search Assampedia</button>
-      <button type="button" class="homebtn" onclick="randomArticle()">Random article</button>
-      <button type="button" class="homebtn" onclick="closeMenu();goKapili()">Ask Kapili AI</button>
-      <a class="homebtn" href="/assammap/">Map of Assam</a>
+      <button type="button" class="homebtn amber" onclick="randomArticle()">Random article</button>
+      <button type="button" class="homebtn blue" onclick="closeMenu();goKapili()">Ask Kapili AI</button>
+      <a class="homebtn rust" href="/assammap/">Map of Assam</a>
     </div>
   </section>
   <h2 class="homesec">Featured articles</h2>
   <div class="featgrid">${feat}</div>
-  <h2 class="homesec">Browse by category</h2>
+  <h2 class="homesec sec-cat">Browse by category</h2>
   <nav class="catgrid" aria-label="Browse by category">${catLinks}</nav>
-  <h2 class="homesec">Recently added</h2>
+  <h2 class="homesec sec-recent">Recently added</h2>
   <ul class="recentlist">${recent}</ul>
   <p class="homemore"><a href="#" onclick="renderRecent();return false">See all recently added \u2192</a></p>
-  <h2 class="homesec">Explore</h2>
+  <h2 class="homesec sec-explore">Explore</h2>
   <div class="exploregrid">
-    <a class="explorecard" href="/assammap/"><b>Map of Assam</b><span>Districts and places on the map</span></a>
-    <a class="explorecard" href="#" onclick="randomArticle();return false"><b>Random article</b><span>Discover something new</span></a>
-    <a class="explorecard" href="#" onclick="renderStats();return false"><b>Statistics</b><span>Articles and categories in numbers</span></a>
-    <a class="explorecard" href="/about/"><b>About Assampedia</b><span>What this encyclopedia is</span></a>
+    <a class="explorecard" style="--c:#1b6b3a" href="/assammap/"><b>Map of Assam</b><span>Districts and places on the map</span></a>
+    <a class="explorecard" style="--c:#e9a13b" href="#" onclick="randomArticle();return false"><b>Random article</b><span>Discover something new</span></a>
+    <a class="explorecard" style="--c:#1d6fa5" href="#" onclick="renderStats();return false"><b>Statistics</b><span>Articles and categories in numbers</span></a>
+    <a class="explorecard" style="--c:#c2437a" href="/about/"><b>About Assampedia</b><span>What this encyclopedia is</span></a>
   </div>`;
   window._lastArticle=document.getElementById('article').innerHTML;
   (document.getElementById('tab-article')||{}).className='on';
